@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <climits>
 #include <iostream>
 #include <stdio.h>
 #include <cassert>
@@ -32,6 +33,7 @@ void sc_time_step() {
 }
 
 int main(int argc, char **argv) {
+    Verilated::errorLimit(INT_MAX);
     Verilated::commandArgs(argc, argv);
     Vtestbench *tb = new Vtestbench;
 
@@ -48,7 +50,7 @@ int main(int argc, char **argv) {
         goto save_trace_and_exit;
     }
 
-    // Initial eval with clock=0 to capture reset/initial state
+    // Start with clock signal being 0 to capture initial state
     tb->clock = 0;
     tb->eval();
     trace->dump(static_cast<vluint64_t>(timestamp));
@@ -70,6 +72,9 @@ save_trace_and_exit:
 
     trace->flush();
     trace->close();
+
+    fprintf(stderr, "%d assertion violation(s); waveform written to %s\n",
+            Verilated::errorCount(), waveform.c_str());
 
     exit(EXIT_SUCCESS);
 }
