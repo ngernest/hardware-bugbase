@@ -158,7 +158,7 @@ module testbench(input clock, output reg genclock);
     PI_S_AXI_ARVALID = 1'b0;
     PI_S_AXI_AWADDR = 7'b1000000;
     PI_S_AXI_WDATA = 32'b10000000000000000000000000000000;
-    PI_S_AXI_BREADY = 1'b0;
+    PI_S_AXI_BREADY = 1'b1;
   end
   always @(posedge clock) begin
     // state 1
@@ -174,7 +174,7 @@ module testbench(input clock, output reg genclock);
       PI_S_AXI_ARVALID <= 1'b0;
       PI_S_AXI_AWADDR <= 7'b0000000;
       PI_S_AXI_WDATA <= 32'b00000000000000000000000000000000;
-      PI_S_AXI_BREADY <= 1'b0;
+      PI_S_AXI_BREADY <= 1'b1;
     end
 
     // state 2
