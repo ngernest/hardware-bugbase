@@ -164,7 +164,7 @@ module testbench(input clock, output reg genclock);
     // state 1
     if (cycle == 0) begin
       PI_S_AXI_WDATA <= 32'b00000000000000000000000000000000;
-      PI_S_AXI_BREADY <= 1'b1;
+      PI_S_AXI_BREADY <= 1'b0;
       PI_S_AXI_WVALID <= 1'b0;
       PI_S_AXI_AWVALID <= 1'b0;
       PI_S_AXI_ARPROT <= 3'b000;
@@ -180,7 +180,7 @@ module testbench(input clock, output reg genclock);
     // state 2
     if (cycle == 1) begin
       PI_S_AXI_WDATA <= 32'b10000000000000000000000000000000;
-      PI_S_AXI_BREADY <= 1'b1;
+      PI_S_AXI_BREADY <= 1'b0;
       PI_S_AXI_WVALID <= 1'b1;
       PI_S_AXI_AWVALID <= 1'b1;
       PI_S_AXI_ARPROT <= 3'b000;
@@ -196,7 +196,7 @@ module testbench(input clock, output reg genclock);
     // state 3
     if (cycle == 2) begin
       PI_S_AXI_WDATA <= 32'b10000000000000000000000000000000;
-      PI_S_AXI_BREADY <= 1'b1;
+      PI_S_AXI_BREADY <= 1'b0;
       PI_S_AXI_WVALID <= 1'b1;
       PI_S_AXI_AWVALID <= 1'b1;
       PI_S_AXI_ARPROT <= 3'b000;
@@ -212,7 +212,7 @@ module testbench(input clock, output reg genclock);
     // state 4
     if (cycle == 3) begin
       PI_S_AXI_WDATA <= 32'b10000000000000000000000000000000;
-      PI_S_AXI_BREADY <= 1'b1;
+      PI_S_AXI_BREADY <= 1'b0;
       PI_S_AXI_WVALID <= 1'b1;
       PI_S_AXI_AWVALID <= 1'b1;
       PI_S_AXI_ARPROT <= 3'b000;
@@ -228,7 +228,7 @@ module testbench(input clock, output reg genclock);
     // state 5
     if (cycle == 4) begin
       PI_S_AXI_WDATA <= 32'b10000000000000000000000000000000;
-      PI_S_AXI_BREADY <= 1'b1;
+      PI_S_AXI_BREADY <= 1'b0;
       PI_S_AXI_WVALID <= 1'b1;
       PI_S_AXI_AWVALID <= 1'b1;
       PI_S_AXI_ARPROT <= 3'b000;
@@ -244,7 +244,7 @@ module testbench(input clock, output reg genclock);
     // state 6
     if (cycle == 5) begin
       PI_S_AXI_WDATA <= 32'b00000000000000000000000000000000;
-      PI_S_AXI_BREADY <= 1'b1;
+      PI_S_AXI_BREADY <= 1'b0;
       PI_S_AXI_WVALID <= 1'b0;
       PI_S_AXI_AWVALID <= 1'b0;
       PI_S_AXI_ARPROT <= 3'b000;
